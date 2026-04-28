@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Mail, MapPin, Phone, Instagram, Youtube, MessageCircle, ArrowRight, CheckCircle2, Heart, Users, Target } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, Youtube, MessageCircle, ArrowRight, CheckCircle2, Heart, Users, Target, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
@@ -96,6 +96,28 @@ function useScrollReveal() {
 
     return () => observer.disconnect();
   }, []);
+}
+
+// WhatsApp Chat Button Component
+function WhatsAppButton() {
+  const whatsappNumber = "234813945879";
+  const whatsappMessage = "Hi! I'm interested in learning more about The Threshing Floor Global.";
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+  return (
+    <a
+      href={whatsappURL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
+      title="Chat with us on WhatsApp"
+    >
+      <MessageCircle className="h-6 w-6" />
+      <span className="absolute right-16 bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        Chat with us
+      </span>
+    </a>
+  );
 }
 
 export default function Home() {
@@ -560,12 +582,14 @@ export default function Home() {
                 <h3 className="text-lg font-bold text-[#f5f1e8] mb-4 group-hover:text-[#c9a961] transition-colors">
                   {article.title}
                 </h3>
-                <Button
-                  variant="ghost"
-                  className="text-[#c9a961] hover:text-[#d4a574] p-0 h-auto"
-                >
-                  Read More →
-                </Button>
+                <a href="/blog" className="inline-block">
+                  <Button
+                    variant="ghost"
+                    className="text-[#c9a961] hover:text-[#d4a574] p-0 h-auto"
+                  >
+                    Read More →
+                  </Button>
+                </a>
               </div>
             ))}
           </div>
@@ -663,6 +687,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <WhatsAppButton />
     </div>
   );
 }
